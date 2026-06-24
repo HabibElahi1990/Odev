@@ -1,0 +1,11 @@
+services:
+  imdb-api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      IMDB_LOCAL_DATASET_PATH: /data/imdb
+      IMDB_IMPORT_ON_STARTUP: "true"
+    volumes:
+      - ./datasets/imdb:/data/imdb:ro
+    mem_limit: 6g
